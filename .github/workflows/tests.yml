@@ -3,9 +3,13 @@ on:
   push:
     branches: [main]
   pull_request:
+
+# ubuntu-latest is Ubuntu 26.04. Playwright 1.60 has no ubuntu26.04-x64
+# browser build, so `playwright install --with-deps` exits immediately.
+# 24.04 matches the v1.60.0-noble image used for visual baselines.
 jobs:
   browser-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -32,7 +36,7 @@ jobs:
   merge-browser-report:
     if: ${{ !cancelled() }}
     needs: [browser-tests]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,7 +57,7 @@ jobs:
           retention-days: 14
 
   supporting-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
