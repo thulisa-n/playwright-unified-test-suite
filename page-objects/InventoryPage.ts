@@ -56,6 +56,11 @@ export class InventoryPage {
 
   async openProductByName(name: string) {
     await this.page.getByTestId('inventory-item-name').filter({ hasText: name }).click()
+    // SauceDemo sets inventory-item.html before it replaces the inventory list,
+    // and the title link is <a href="#"> so the click is not a full navigation.
+    // Wait for the detail-only back control, which appears once that list is gone.
+    await expect(this.page).toHaveURL(/inventory-item\.html/)
+    await expect(this.page.getByTestId('back-to-products')).toBeVisible()
   }
 
   async openMenu() {

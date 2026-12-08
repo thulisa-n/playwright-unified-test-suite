@@ -192,7 +192,7 @@ test.describe('Products', () => {
   test('footer shows the Sauce Labs copyright and three social links', async ({ loggedInPage }) => {
     const page = loggedInPage.page
     await expect(page.getByTestId('footer-copy')).toContainText('Sauce Labs')
-    await expect(page.getByTestId('social-twitter')).toBeVisible()
+    await expect(page.getByTestId('social-x')).toBeVisible()
     await expect(page.getByTestId('social-facebook')).toBeVisible()
     await expect(page.getByTestId('social-linkedin')).toBeVisible()
   })
